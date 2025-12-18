@@ -11,22 +11,46 @@ export default function ComboBox() {
 
   const handleSelect = (event, newValue) => {
     setSelectedCollege(newValue);
-    if (newValue) setOpen(true); 
+    if (newValue) setOpen(true);
   };
 
   return (
-    <>
-    <Box 
-    sx={{display:"flex", alignItems:"center",justifyContent:"center"}}>
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        mt: 4,
+      }}
+    >
       <Autocomplete
+       
         disablePortal
         options={collegesArray}
         getOptionLabel={(option) => option?.title || ""}
         isOptionEqualToValue={(option, value) => option.id === value.id}
         value={selectedCollege}
         onChange={handleSelect}
-        sx={{ width: 300 }}
-        renderInput={(params) => <TextField {...params} label="College" />}
+        sx={{
+          width: { xs: "100%", sm: 360 },
+          maxWidth: 400,
+          backgroundColor: "#fff",
+          borderRadius: 2,
+          "& .MuiOutlinedInput-root": {
+            borderRadius: 2,
+          },
+          "& .MuiOutlinedInput-root.Mui-focused fieldset": {
+            borderColor: "#4f46e5",
+            borderWidth: 2,
+          },
+        }}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label="Search College"
+            placeholder="Type college name..."
+            helperText="Select a college to view details"
+          />
+        )}
       />
 
       {selectedCollege && (
@@ -39,7 +63,6 @@ export default function ComboBox() {
           bullets={selectedCollege.bullets}
         />
       )}
-      </Box>
-    </>
+    </Box>
   );
 }

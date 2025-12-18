@@ -13,12 +13,13 @@ import {
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import SchoolIcon from "@mui/icons-material/School";
+import LoginPopup from "./LoginPopup";
 
 const navItems = ["Home", "About us", "Admission", "PU Stream", "Contact Us"];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-
+  const [Login,setLogin]=useState(false);
   return (
     <>
       <AppBar
@@ -82,11 +83,12 @@ export default function Navbar() {
                 fontWeight: 600,
                 "&:hover": { bgcolor: "#4338ca" },
               }}
+              onClick={()=>setLogin(true)}
             >
               Login / Register
             </Button>
           </Box>
-
+<LoginPopup open={Login} onClose={()=>setLogin(false)}/>
           {/* Mobile Menu Icon */}
           <IconButton
             sx={{ display: { xs: "flex", md: "none" } }}
@@ -117,8 +119,9 @@ export default function Navbar() {
               borderRadius: "10px",
               textTransform: "none",
             }}
+            onClick={()=>setLogin(true)}
           >
-            Get Started
+         Login / Register
           </Button>
         </Box>
       </Drawer>

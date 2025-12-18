@@ -13,7 +13,7 @@ export default function Stats() {
       component="section"
       sx={{
         py: { xs: 6, md: 10 },
-        backgroundColor: "#f3f4f6",
+        backgroundColor: "#f8faff",
       }}
     >
       <Container maxWidth="lg">

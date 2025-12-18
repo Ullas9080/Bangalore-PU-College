@@ -4,7 +4,7 @@ import Hero from '../components/Hero'
 import Stats from '../components/Stats'
 import Stream from '../components/Stream'
 import Footer from "../components/Footer"
-import ComboBox from '../components/ComboBox'
+
 
 const Home = () => {
   return (
@@ -12,7 +12,6 @@ const Home = () => {
       <Hero/>
 <Stats/>
 <Stream/>
-{/* <ComboBox/> */}
 <College/>
 
 <Footer/>
