@@ -1,23 +1,25 @@
-
-import College from '../components/College'
-import Hero from '../components/Hero'
-import Stats from '../components/Stats'
-import Stream from '../components/Stream'
-import Footer from "../components/Footer"
-
+import College from "../components/College";
+import Hero from "../components/Hero";
+import Stats from "../components/Stats";
+import Stream from "../components/Stream";
+import Footer from "../components/Footer";
+import Introduction from "../components/Introduction";
+import Admission from "../components/Admission";
 
 const Home = () => {
   return (
     <div>
-      <Hero/>
-<Stats/>
-<Stream/>
-<College/>
+      <Hero />
+  
+      <Stream />
+          <Introduction />
+       <College />
+      <Stats />
+     <Admission/>
 
-<Footer/>
-
+      <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;

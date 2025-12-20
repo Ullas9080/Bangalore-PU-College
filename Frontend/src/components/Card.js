@@ -6,8 +6,8 @@ const StreamCard = ({ title, image, bullets }) => {
               data-aos="zoom-in"
                 sx={{
                   height: "100%",
-                  width: "300px",
-                  maxWidth:"500px",
+                  width: "100%",
+                  maxWidth:"300px",
                   display: "flex",
                   flexDirection: "column",
                   transition: "transform 0.3s ease-in-out",
@@ -30,6 +30,7 @@ const StreamCard = ({ title, image, bullets }) => {
                     src={image}
                     alt={title}
                     sx={{
+                      
                       width: "100%",
                       height: "100%",
                       objectFit: "cover",
@@ -117,7 +118,7 @@ export const CollegeCd = ({ title, image, bullets, link }) => {
         sx={{
           width: "100%",
           height: "200px",
-          borderRadius: "20%",
+          borderRadius:4,
           overflow: "hidden",
           mb: 2,
           backgroundColor: "#f3f4f6",

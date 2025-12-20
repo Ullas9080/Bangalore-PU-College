@@ -4,68 +4,111 @@ import StreamCard from "./Card";
 
 const Stream = () => {
   return (
-    <Box sx={{ py: { xs: 8, md: 10 }, backgroundColor: "#f8faff" }}>
-      <Container maxWidth="lg">
-        <Box sx={{ mb: 8, textAlign: "center" }} >
+    <Box
+      id="pu"
+      sx={{
+        py: { xs: 3, md: 6 },
+        background: "linear-gradient(180deg, #f8faff 0%, #ffffff 100%)",
+        overflow: "hidden",
+        display:"flex",
+        alignItems:"center",
+        justifyContent:"center"
+      }}
+    >
+      <Container >
+        {/* SECTION HEADER */}
+        <Box
+          sx={{ 
+            mb: { xs: 6, md: 8 }, 
+            textAlign: "center" 
+          }}
+          data-aos="fade-down"
+        >
           <Typography
-            variant="h3"
+            variant="overline"
             sx={{
-              fontWeight: 800,
-              color: "#1e293b",
-              mb: 2,
-              fontSize: { xs: "2rem", md: "2.75rem" },
-              position: 'relative',
-              display: 'inline-block',
-              '&::after': {
-                content: '""',
-                position: 'absolute',
-                bottom: -10,
-                left: '25%',
-                width: '50%',
-                height: '4px',
-                backgroundColor: '#4f46e5',
-                borderRadius: '2px'
-              }
+              color: "#4f46e5",
+              fontWeight: 700,
+              letterSpacing: 2,
+              mb: 1,
+              display: "block",
             }}
           >
-            Popular Pre-University Streams
+            Choose Your Path
           </Typography>
+
           <Typography
-            variant="body1"
-            sx={{ 
-              color: "text.secondary", 
-              maxWidth: "700px", 
-              mx: "auto", 
-              mt: 3,
-              fontSize: "1.1rem" 
+            variant="h2"
+            sx={{
+              position: "relative",
+              fontWeight: 800,
+              color: "#0f172a",
+              mb: 2,
+              fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" },
+              display: "inline-block",
+              "&::after": {
+                content: '""',
+                position: "absolute",
+                bottom: -10,
+                left: "50%",
+                transform: "translateX(-50%)",
+                width: "60px",
+                height: "4px",
+                background: "#4f46e5",
+                borderRadius: "2px",
+              },
             }}
           >
-            Our innovative streams inspire students to solve pressing local and
-            global issues.
+            Popular PU Streams
+          </Typography>
+
+          <Typography
+            sx={{
+              color: "#64748b",
+              maxWidth: 600,
+              mx: "auto",
+              fontSize: { xs: "1rem", md: "1.1rem" },
+              lineHeight: 1.6,
+              mt: 3,
+            }}
+          >
+            Explore academic streams designed to build strong foundations and
+            guide students toward successful global careers.
           </Typography>
         </Box>
 
-      
-        <Grid
-          container
-          spacing={4}
-        
+        {/* CARDS GRID */}
+        <Grid 
+          container 
+          spacing={{ xs: 4, md: 4 }} 
+          justifyContent="center" 
           alignItems="stretch" 
-          justifyContent="center"
         >
-          {courses.map((item) => (
-            <Grid 
+          {courses.map((item, index) => (
+            <Grid
+              key={item.id || index}
             
-              key={item.id} 
-                  size={{ xs: 12, sm: 6, md: 4 }}
-              sx={{ display: 'flex' }}
+              size={{ xs: 12, sm: 8, md: 4 }} 
+              sx={{ 
+                display: "flex", 
+                justifyContent: "center",
+              }}
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
             >
-              <StreamCard 
-                title={item.title} 
-                image={item.image} 
-                bullets={item.bullets} 
-                
-              />
+              <Box 
+                sx={{ 
+                  width: "100%", 
+                  maxWidth: { xs: 400, md: "100%" },
+                  display: "flex" 
+                }}
+              >
+                <StreamCard
+                  title={item.title}
+                  image={item.image}
+                  bullets={item.bullets}
+                />
+              </Box>
             </Grid>
           ))}
         </Grid>

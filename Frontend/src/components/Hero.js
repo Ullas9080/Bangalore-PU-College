@@ -1,182 +1,177 @@
 import { Box, Typography, Button, Card, CardContent } from "@mui/material";
+import { useEffect, useState } from "react";
+import { TypeAnimation } from "react-type-animation";
 import chirst from "../assets/christ-university-bang-lg.jpg";
-import BangaloreImg from "../assets/bangalore.jpg";
-import { TypeAnimation } from 'react-type-animation';
+import BangaloreImg1 from "../assets/bangalore.jpg";
+import BangaloreImg2 from "../assets/bangalore2.jpg";
+import BangaloreImg3 from "../assets/bangalore3.png";
 
 export default function Hero() {
+  const [bgImages,setBgImage] = useState([BangaloreImg1,BangaloreImg2,BangaloreImg3]);
+  const [bgIndex, setBgIndex] = useState(0);
 
-  const foregroundZIndex = 2;
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBgIndex((prev) => (prev + 1) % bgImages.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [setBgIndex,bgImages,setBgImage]);
 
   return (
     <Box
-    // data-aos="fade-down" data-aos-delay="200"
       sx={{
-        backgroundImage: `url(${BangaloreImg})`,
+        backgroundImage: `url(${bgImages[bgIndex]})`,
         backgroundRepeat: "no-repeat",
         backgroundSize: "cover",
         backgroundPosition: "center",
+        backgroundAttachment:"fixed",
         position: "relative",
         color: "#fff",
-        py: { xs: 6, md: 8 },
+        py: { xs: 12, md: 16 },
         px: { xs: 2, md: 4 },
-        overflow: "hidden", 
+        transition: "background-image 1s ease-in-out",
       }}
     >
-    
+      {/* Overlay */}
       <Box
         sx={{
           position: "absolute",
           inset: 0,
-          background: "rgba(17,24,39,0.75)", 
-          zIndex: 1, 
+          background: "linear-gradient(90deg, rgba(17,24,39,0.9) 0%, rgba(17,24,39,0.6) 60%, rgba(17,24,39,0.4) 100%)",
+          zIndex: 1,
+          py:{xs:6}
         }}
       />
 
-      {/* MAIN CONTENT CONTAINER */}
+      {/* Content */}
       <Box
         sx={{
-          maxWidth: "1200px",
+          maxWidth: 1200,
           mx: "auto",
-          display: "flex",
-          flexDirection: { xs: "column", md: "row" },
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "1.1fr 0.9fr" },
           alignItems: "center",
-          gap: { xs: 4, md: 6 },
-          position: "relative", 
-          zIndex: foregroundZIndex,
+          gap: { xs: 5, md: 8 },
+          position: "relative",
+          zIndex: 2,
         }}
       >
-      
-        <Box sx={{ flex: 1 }}>
+        {/* Left */}
+        <Box>
           <Typography
-            variant="h3"
             sx={{
-              fontWeight: 700,
+              fontWeight: 800,
               mb: 1,
-              fontSize: { xs: "32px", md: "44px" },
+              fontSize: { xs: 30, md: 46 },
+              lineHeight: 1.15,
+                 
             }}
           >
-            Discover Bengaluru Top PU Colleges
+            Discover Bengaluru’s Top PU Colleges
           </Typography>
-
-        <Typography
-  variant="h4"
-  sx={{
-    fontWeight: 600,
-    mb: 2,
-    fontSize: { xs: "22px", md: "32px" },
-    color: "#e0e7ff",
-    minHeight: "40px",
-  }}
->
-  <TypeAnimation
-    sequence={[
-      "For Your Bright Future",
-      2000,
-      "Find the Best PU Colleges",
-      2000,
-      "Plan Your Academic Success",
-      2000,
-    ]}
-    speed={50}
-    repeat={Infinity}
-    cursor
-  />
-</Typography>
 
           <Typography
             sx={{
-              fontSize: "18px",
-              color: "#e0e7ff",
+              fontWeight: 600,
+              mb: 2.5,
+              fontSize: { xs: 20, md: 30 },
+              color: "#c7d2fe",
+              minHeight: 44,
+            }}
+          >
+            <TypeAnimation
+              sequence={[
+                "For Your Bright Future",
+                2000,
+                "Find the Best PU Colleges",
+                2000,
+                "Plan Your Academic Success",
+                2000,
+              ]}
+              speed={50}
+              repeat={Infinity}
+            />
+          </Typography>
+
+          <Typography
+            sx={{
+              fontSize: 17,
+              color: "#e5e7eb",
               mb: 4,
+              maxWidth: 520,
               lineHeight: 1.7,
             }}
           >
-            Explore the best educational institutions in Bengaluru with
-            comprehensive rankings, courses, and admission guidance to help you
-            make informed decisions.
+            Explore verified PU colleges in Bengaluru with rankings, courses,
+            campus insights, and admission guidance — all in one place.
           </Typography>
 
-          <Box
-            sx={{
-              display: "flex",
-              gap: 2,
-              flexWrap: "wrap",
-            }}
-          >
+          <Box sx={{ display: "flex", gap: 2 }}>
             <Button
-              variant="outlined"
+              variant="contained"
               sx={{
-                borderColor: "#ffffff",
-                color: "#ffffff",
-                px: 3,
-                borderRadius: "12px",
+                px: 3.5,
+                py: 1.2,
+                borderRadius: 3,
                 fontWeight: 600,
                 textTransform: "none",
-                "&:hover": {
-                  borderColor: "#e0e7ff",
-                  bgcolor: "rgba(255,255,255,0.1)",
-                },
+                bgcolor: "#6366f1",
+                "&:hover": { bgcolor: "#4f46e5" },
               }}
             >
-              Explore
+              Explore Colleges
             </Button>
+           
           </Box>
         </Box>
 
-   
-        <Box
+        {/* Right */}
+        <Card
           sx={{
-            flex: 1,
-            width: "100%",
-            maxWidth: { xs: "100%", sm: 400, md: "auto" }, 
-            flexDirection:{sm:"column-reverse",md:"row"},
+            borderRadius: 4,
+            minHeight: 340,
+            display: "flex",
+            alignItems: "flex-end",
+            backgroundImage: `url(${chirst})`,
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            boxShadow: "0 20px 40px rgba(0,0,0,0.4)",
+            overflow: "hidden",
           }}
         >
-          <Card
+          <CardContent
             sx={{
-              borderRadius: "20px",
-              minHeight: 300,
-              display: "flex",
-              alignItems: "flex-end",
-              backgroundImage: `url(${chirst})`,
-              backgroundRepeat: "no-repeat",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              boxShadow: 8, 
+              width: "100%",
+              color: "white",
+              background:
+                "linear-gradient(to top, rgba(0,0,0,0.85) 25%, rgba(0,0,0,0))",
             }}
           >
-            <CardContent
+            <Typography fontWeight={700} fontSize={20}>
+              Christ University
+            </Typography>
+            <Typography color="rgba(255,255,255,0.75)">
+              Bengaluru, Karnataka
+            </Typography>
+
+            <Box
               sx={{
-                width: "100%",
-                color: "white",
-                background:
-                  "linear-gradient(to top, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.0))",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mt: 2,
               }}
             >
-              <Typography variant="h6" fontWeight={700}>
-                Christ University
+              <Typography fontWeight={700} fontSize={22}>
+                #1
               </Typography>
               <Typography color="rgba(255,255,255,0.7)">
-                Bangalore, Karnataka
+                {new Date().getFullYear()} Ranking
               </Typography>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  mt: 2,
-                }}
-              >
-                <Typography fontWeight={600} color="white" fontSize="1.2rem">
-                  #1
-                </Typography>
-                <Typography color="rgba(255,255,255,0.7)">
-                  {new Date().getFullYear()} Ranking
-                </Typography>
-              </Box>
-            </CardContent>
-          </Card>
-        </Box>
+            </Box>
+          </CardContent>
+        </Card>
       </Box>
     </Box>
   );
