@@ -1,9 +1,9 @@
 import { CollegeCd } from "./Card";
-import { Box, Typography, Container, Button,Grid } from "@mui/material";
+import { Box, Typography, Container, Button, Grid } from "@mui/material";
 import { collegesArray } from "../config/data";
 import { useState } from "react";
 import ComboBox from "./ComboBox";
-
+import Bangalore from "../assets/mahadev-ittina-vJ94Yh36524-unsplash.jpg";
 
 const College = () => {
   const [endIndex, setEndIndex] = useState(8);
@@ -13,104 +13,190 @@ const College = () => {
   };
 
   return (
-    <Box
-      id="about"
-      sx={{
-        py: { xs: 3, md: 6 },
-        backgroundColor: "#ffffff",
-      }}
-    >
-      <Container maxWidth="lg">
-        {/* HEADER SECTION */}
-        <Box sx={{ mb: { xs: 6, md: 8 }, textAlign: "center" }}>
-          <Typography
-            variant="h3"
-            sx={{
-              fontWeight: 800,
-              color: "#1e293b",
-              mb: 3,
-              fontSize: { xs: "2.25rem", md: "3rem" },
-              position: "relative",
-              display: "inline-block",
-              "&::after": {
-                content: '""',
-                position: "absolute",
-                bottom: -10,
-                left: "50%",
-                transform: "translateX(-50%)",
-                width: "80px",
-                height: "4px",
-                backgroundColor: "#4f46e5",
-                borderRadius: "2px",
-              },
-            }}
-          >
-            Top Partner Colleges
-          </Typography>
+    <Box id="colleges" sx={{ backgroundColor: "#ffffff" }}>
+      <Container >
 
-          <Typography
-            variant="body1"
+        <Box sx={{ mb: { xs: 8, md: 12 }, textAlign: "center" }}>
+          <Box
             sx={{
-              color: "text.secondary",
-              maxWidth: 650,
-              mx: "auto",
-              mb: 5,
-              fontSize: { xs: "1rem", md: "1.15rem" },
-              lineHeight: 1.8,
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              alignItems: "center",
+              justifyContent: "center",
+              gap: { xs: 6, md: 10 },
+              position: "relative",
             }}
           >
-            Explore the most prestigious pre-university institutions dedicated
-            to academic excellence and holistic student development.
-          </Typography>
-          
-        
-          <Box sx={{ maxWidth: 500, mx: "auto", mb: 2 }}>
-             <ComboBox />
+
+            <Box
+              sx={{
+      
+               
+    
+              }}
+            >
+   
+
+              {/* Content */}
+              <Box sx={{ position: "relative", zIndex: 2, }}>
+             
+                <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 3, mb: 4 }}>
+                
+
+                  <Box sx={{ textAlign: "center" }}>
+                    <Typography
+                      variant="h1"
+                      sx={{
+                        fontWeight: 900,
+                        fontSize: { xs: "4.5rem", md: "6rem" },
+                        color: "#7c3aed",
+                        lineHeight: 1,
+                        textShadow: "0 4px 20px rgba(124,58,237,0.3)",
+                      }}
+                    >
+                      12
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontWeight: 700,
+                        fontSize: { xs: "1.2rem", md: "1.5rem" },
+                        color: "#9333ea",
+                        letterSpacing: "3px",
+                        mt: -1,
+                      }}
+                    >
+                      TOP COLLEGES
+                    </Typography>
+                  </Box>            
+                </Box>
+
+                {/* Main Title */}
+                <Typography
+                  variant="h3"
+                  sx={{
+                    fontWeight: 900,
+                    color: "#0f172a",
+                    fontSize: { xs: "2.6rem", md: "3.4rem" },
+                    letterSpacing: "-0.02em",
+                    lineHeight: 1.2,
+                    mb: 4,
+                  }}
+                >
+                  Top Partner{" "}
+                  <Box component="span" sx={{ color: "#7c3aed" }}>
+                    Colleges
+                  </Box>
+                </Typography>
+     <Typography
+                    variant="body1"
+                    sx={{
+                      color: "gray",
+                      textAlign: "center",
+                      fontSize: { xs: "1.15rem", md: "1.35rem" },
+                      lineHeight: 1.9,
+                      fontWeight: 500,
+                      maxWidth: 620,
+                    }}
+                  >
+                    Discover Bengaluru's most trusted and prestigious pre-university colleges, renowned for academic excellence, modern infrastructure, experienced faculty, and outstanding student outcomes.
+                  </Typography>
+
+              </Box>
+            </Box>
+
+   
+            <Box
+              sx={{
+                flex: { md: 1 },
+                maxWidth: { xs: 600, md: 700 },
+                position: "relative",
+                alignSelf: "stretch",
+              }}
+            >
+              {/* Glow Background */}
+              <Box
+                sx={{
+                  position: "absolute",
+                  width: "100%",
+                  height: "100%",
+                  bgcolor: "#ddd6fe",
+                  borderRadius: 6,
+                  top: { xs: 10, md: 20 },
+                  left: { xs: 20, md: 30 },
+                  opacity: 0.6,
+                  zIndex: 0,
+                }}
+              />
+              {/* Image Card */}
+              <Box
+                sx={{
+                  width: "100%",
+                  minHeight: { xs: 400, md: 500 },
+                  borderRadius: 6,
+                  backgroundImage: `url(${Bangalore})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  position: "relative",
+                  zIndex: 1,
+                  boxShadow: "0 30px 60px rgba(124, 58, 237, 0.3)",
+                  transition: "all 0.6s ease",
+                  "&:hover": {
+                    transform: "translateY(-12px)",
+                    boxShadow: "0 40px 80px rgba(124, 58, 237, 0.4)",
+                  },
+                  overflow: "hidden",
+                }}
+              >
+              
+              </Box>
+            </Box>
+          </Box>
+
+     
+          <Box sx={{ maxWidth: 620, mx: "auto", mt: { xs: 6, md: 8 } }}>
+            <ComboBox />
           </Box>
         </Box>
 
-  
-        <Grid 
-          container 
-          spacing={{ xs: 3, md: 4 }} 
-          justifyContent="center"
-          alignItems="stretch"
-        >
+        <Grid container spacing={{ xs: 3, md: 4 }} justifyContent="center" alignItems="stretch">
           {collegesArray.slice(0, endIndex).map((college, index) => (
-            <Grid 
-              key={college.id} 
+            <Grid
+              key={college.id}
               size={{ xs: 12, sm: 6, md: 3 }}
               data-aos="fade-up"
-              data-aos-delay={(index % 4) * 100} 
+              data-aos-delay={(index % 4) * 100}
             >
-              <Box sx={{ height: "100%", display: "flex" }}>
-                <CollegeCd
-                  title={college.title}
-                  image={college.image}
-                  bullets={college.bullets}
-                  link={college.link}   />
-              </Box>
+              <CollegeCd
+                title={college.title}
+                image={college.image}
+                bullets={college.bullets}
+                link={college.link}
+              />
             </Grid>
           ))}
         </Grid>
 
-
+        {/* Load More Button */}
         {endIndex < collegesArray.length && (
-          <Box textAlign="center" mt={8}>
+          <Box sx={{ textAlign: "center", mt: 8 }}>
             <Button
-              variant="outlined"
+              variant="contained"
               size="large"
               onClick={exploreFunction}
-              sx={{ 
-                px: 6, 
-                py: 1.5, 
-                borderRadius: 3, 
+              sx={{
+                px: 7,
+                py: 1.8,
+                borderRadius: 3,
                 fontWeight: 700,
-                borderWidth: 2,
+                fontSize: "1.1rem",
+                textTransform: "none",
+                background: "linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)",
+                boxShadow: "0 8px 25px rgba(124, 58, 237, 0.3)",
                 "&:hover": {
-                    borderWidth: 2,
-                    bgcolor: "rgba(79, 70, 229, 0.04)"
-                }
+                  background: "linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%)",
+                  transform: "translateY(-3px)",
+                  boxShadow: "0 12px 30px rgba(124, 58, 237, 0.4)",
+                },
               }}
             >
               Explore More Colleges

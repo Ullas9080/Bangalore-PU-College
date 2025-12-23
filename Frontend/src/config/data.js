@@ -1,7 +1,9 @@
 import ArtsHuman from "../assets/ArtsHumanities.webp"
-import science from "../assets/science.avif"
-import commerce from "../assets/commerce.webp"
-import base from "../assets/base.webp"
+import biology from "../assets/biology.webp"
+import statics from "../assets/statistics.avif"
+import computerScience1 from "../assets/computerscience.avif"
+import computerScience2 from "../assets/computerscience2.avif"
+import marketing from "../assets/marketing.avif"
 import chirst from "../assets/christ-university-bang-lg.jpg"
 import jnana from "../assets/jnana.webp"
 import mount from "../assets/mount.webp"
@@ -13,34 +15,83 @@ import rama from "../assets/rama.webp"
 import ssmrv from "../assets/ssmrv.webp"
 import st from "../assets/st.webp"
 import rv from "../assets/rv.webp"
-export const courses = [
+import base from "../assets/base.webp"
+export const streams = [
   {
     id: 1,
-    title: "Science",
-    image: science,
+    title: "Science (PCMB)",
+    subtitle: "Engineering & Medicine",
     bullets: [
-      "Ideal for students aspiring for careers in Engineering, Medicine, or Research.",
-      "Encourages analytical thinking and problem-solving through experimentation."
-    ]
+      "Physics, Chemistry, Mathematics, Biology",
+      "Ideal for Medical & Engineering aspirants",
+      "Strong foundation in core sciences",
+    ],
+    color: "#10b981",
+    image:biology,
   },
   {
     id: 2,
-    title: "Arts / Humanities",
-    image: ArtsHuman,
+    title: "Science (PCMC)",
+    subtitle: "Computer Science & IT",
     bullets: [
-      "Perfect for careers in Journalism, Law, Fashion Designing, Psychology, and Social Sciences.",
-      "Enhances cultural understanding, creativity, communication, and human behavior."
-    ]
+      "Physics, Chemistry, Mathematics, Computer Science",
+      "Perfect for Tech & Software careers",
+      "Programming & Logical thinking focus",
+    ],
+    color: "#3b82f6",
+    image: computerScience1,
   },
   {
     id: 3,
-    title: "Commerce",
-    image: commerce,
+    title: "Commerce (CEBA)",
+    subtitle: "Business & Finance",
     bullets: [
-      "Best suited for future Business Professionals, Accountants, and Entrepreneurs.",
-      "Equips students with financial literacy and business management skills."
-    ]
-  }
+      "Computer Science, Economics, Business Studies, Accountancy",
+      "Accountancy, Business Studies",
+      "Career paths in CA, MBA, Finance",
+      "Data Analytics & Economics emphasis",
+    ],
+    color: "#f59e0b",
+    image: computerScience2,
+  },
+  {
+    id: 4,
+    title: "Commerce (SEBA)",
+    subtitle: "Accounting & Economics",
+    bullets: [
+      "Statistics, Economics, Business Studies, Accountancy",
+      "Accountancy, Business Studies",
+      "Career paths in CA, MBA, Finance",
+      "Statistical analysis skills",
+    ],
+    color: "#ef4444",
+    image: statics,
+  },
+  {
+    id: 5,
+    title: "Arts (HEPS)",
+    subtitle: "Humanities & Social Sciences",
+    bullets: [
+      "History, Economics, Political Science, Sociology",
+      "Preparation for Civil Services, Law, Journalism",
+      "Deep understanding of society",
+    ],
+    color: "#8b5cf6",
+    image: ArtsHuman,
+  },
+  {
+    id: 6,
+    title: "Commerce (MEBA)",
+    subtitle: "Management & Entrepreneurship",
+    bullets: [
+      "Marketing, Economics, Business Studies, Accountancy",
+      "Accountancy, Business Studies",
+      "Career paths in CA, MBA, Finance",
+      "Entrepreneurship oriented",
+    ],
+    color: "#ec4899",
+    image: marketing,
+  },
 ];
 
 

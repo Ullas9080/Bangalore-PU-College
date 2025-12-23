@@ -109,6 +109,7 @@ export default function Hero() {
           <Box sx={{ display: "flex", gap: 2 }}>
             <Button
               variant="contained"
+              href="#introduction"
               sx={{
                 px: 3.5,
                 py: 1.2,
@@ -126,52 +127,85 @@ export default function Hero() {
         </Box>
 
         {/* Right */}
-        <Card
-          sx={{
-            borderRadius: 4,
-            minHeight: 340,
-            display: "flex",
-            alignItems: "flex-end",
-            backgroundImage: `url(${chirst})`,
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            boxShadow: "0 20px 40px rgba(0,0,0,0.4)",
-            overflow: "hidden",
+    <Card
+  sx={{
+    borderRadius: 4,
+    minHeight: 340,
+    display: "flex",
+    alignItems: "flex-end",
+    backgroundImage: `url(${chirst})`,
+    backgroundRepeat: "no-repeat",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    boxShadow: "0 20px 40px rgba(0,0,0,0.4)",
+    overflow: "hidden",
+  }}
+>
+  <CardContent
+    sx={{
+      width: "100%",
+       color:"rgba(255,255,255,0.7)",
+      background: "linear-gradient(to top, rgba(0,0,0,0.85) 25%, rgba(0,0,0,0))",
+
+    }}
+  >
+    <Typography 
+      variant="h5" 
+      fontWeight={700} 
+      sx={{ 
+              color: "#FFF",
+        mb: 0.5 
+
+      }}
+    >
+      Christ University
+    </Typography>
+    
+    <Typography 
+      variant="body2" 
+      color="rgba(255,255,255,0.85)"
+      sx={{ mb: 2 }}
+    >
+      Bengaluru, Karnataka
+    </Typography>
+
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "flex-end",
+      }}
+    >
+      <Box>
+        <Typography 
+          variant="h3" 
+          fontWeight={800} 
+          lineHeight={1}
+          sx={{ 
+           
           }}
         >
-          <CardContent
-            sx={{
-              width: "100%",
-              color: "white",
-              background:
-                "linear-gradient(to top, rgba(0,0,0,0.85) 25%, rgba(0,0,0,0))",
-            }}
-          >
-            <Typography fontWeight={700} fontSize={20}>
-              Christ University
-            </Typography>
-            <Typography color="rgba(255,255,255,0.75)">
-              Bengaluru, Karnataka
-            </Typography>
+          #1
+        </Typography>
+        <Typography 
+          variant="caption" 
+          fontWeight={600} 
+          color="rgba(255,255,255,0.8)"
+        >
+          Top PU College in Bengaluru
+        </Typography>
+      </Box>
 
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                mt: 2,
-              }}
-            >
-              <Typography fontWeight={700} fontSize={22}>
-                #1
-              </Typography>
-              <Typography color="rgba(255,255,255,0.7)">
-                {new Date().getFullYear()} Ranking
-              </Typography>
-            </Box>
-          </CardContent>
-        </Card>
+      <Typography 
+        variant="body2" 
+       
+        sx={{ fontStyle: "italic" }}
+      >
+        {new Date().getFullYear()} Rankings
+      </Typography>
+    </Box>
+  </CardContent>
+</Card>
       </Box>
     </Box>
   );

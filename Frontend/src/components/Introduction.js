@@ -3,34 +3,92 @@ import bangalore from "../assets/bangalore3.png";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-
 if (typeof window !== "undefined") {
-  AOS.init({ duration: 800, once: true });
+  AOS.init({ duration: 1000, once: true });
 }
 
 const Introduction = () => {
   return (
     <Box
+    id="introduction"
       component="section"
       sx={{
-        color: "#1f2937",
         py: { xs: 2, md: 4 },
-        backgroundColor: "#ffffff",
+      
         overflow: "hidden",
+        position: "relative",
       }}
     >
-      <Container >
+
+      <Box
+        sx={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          background: "radial-gradient(circle at 10% 90%, rgba(124, 58, 237, 0.2) 0%, transparent 50%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      <Container maxWidth="lg">
         <Box
           sx={{
             display: "flex",
-            flexDirection: { xs: "column", md: "row" },
+            flexDirection: { xs: "column-reverse", md: "row" },
             alignItems: "center",
-            gap: { xs: 6, md: 8 },
+            gap: { xs: 8, md: 10 },
           }}
         >
-       
+     
           <Box
             data-aos="fade-right"
+            sx={{
+              flex: 1,
+              width: "100%",
+              display: "flex",
+              justifyContent: "center",
+              position: "relative",
+            }}
+          >
+            <Box
+              sx={{
+                position: "absolute",
+                width: { xs: "90%", md: "100%" },
+                height: "100%",
+                bgcolor: "#ddd6fe",
+                borderRadius: 6,
+                top: { xs: 30, md: 40 },
+                right: { md: 40, xs: 0 },
+                zIndex: 0,
+              }}
+            />
+
+            <Box
+              sx={{
+                width: "100%",
+                maxWidth: 600,
+                minHeight: { xs: 350, md: 450 },
+                borderRadius: 6,
+                backgroundImage: `url(${bangalore})`,
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                boxShadow: "0 30px 60px rgba(124, 58, 237, 0.25)",
+                transition: "all 0.6s ease",
+                position: "relative",
+                zIndex: 1,
+                "&:hover": {
+                  transform: "translateY(-15px) scale(1.02)",
+                },
+              }}
+            />
+          </Box>
+
+    
+          <Box
+            data-aos="fade-left"
             sx={{
               flex: 1,
               textAlign: { xs: "center", md: "left" },
@@ -41,20 +99,21 @@ const Introduction = () => {
               sx={{
                 color: "#7c3aed",
                 fontWeight: 700,
-                letterSpacing: 1.5,
-                mb: 1,
+                letterSpacing: 2.5,
+                fontSize: "0.95rem",
                 display: "block",
+                mb: 2,
               }}
             >
               Welcome to the Silicon Valley of India
             </Typography>
-            
+
             <Typography
-              variant="h3"
+              variant="h1"
               sx={{
-                fontWeight: 800,
-                fontSize: { xs: "2.2rem", md: "3rem" },
-                lineHeight: 1.2,
+                fontWeight: 900,
+                fontSize: { xs: "2.8rem", sm: "3.5rem", md: "4.2rem" },
+                lineHeight: 1.1,
                 mb: 3,
                 color: "#0f172a",
               }}
@@ -64,10 +123,11 @@ const Introduction = () => {
 
             <Typography
               sx={{
-                fontSize: { xs: "1rem", md: "1.1rem" },
-                color: "#4b5563",
+                fontSize: { xs: "1.1rem", md: "1.25rem" },
+                color: "#4b5563", 
                 lineHeight: 1.8,
-                mb: 4,
+                mb: 5,
+                maxWidth: 620,
               }}
             >
               Bengaluru is not just a tech hub; it's a global destination for 
@@ -77,72 +137,30 @@ const Introduction = () => {
               exams and beyond.
             </Typography>
 
-            <Stack 
-              direction={{ xs: "column", sm: "row" }} 
-              spacing={2} 
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={3}
               justifyContent={{ xs: "center", md: "flex-start" }}
             >
-              <Button 
-                variant="contained" 
-                sx={{ 
-                  bgcolor: "#0f172a", 
-                  px: 4, py: 1.5, 
-                  borderRadius: 2,
+              <Button
+              href="#stream"
+                variant="contained"
+                size="large"
+                sx={{
+           
+                  px: 5,
+                  py: 1.8,
+                  borderRadius: 3,
                   textTransform: "none",
-                  fontWeight: 600,
-                  "&:hover": { bgcolor: "#1e293b" }
+                  fontWeight: 700,
+                  fontSize: "1.1rem",
+             
+                  
                 }}
               >
                 Learn More
               </Button>
             </Stack>
-          </Box>
-
-          {/* IMAGE BOX */}
-          <Box
-            data-aos="fade-left"
-            sx={{
-              flex: 1,
-              width: "100%",
-              display: "flex",
-              justifyContent: "center",
-              position: "relative",
-            }}
-          >
-           
-            <Box 
-              sx={{
-                position: "absolute",
-                width: "100%",
-                height: "100%",
-                bgcolor: "#f3e8ff",
-                borderRadius: 4,
-                top: 20,
-                left: { md: 20, xs: 0 },
-                zIndex: 0,
-              }}
-            />
-            
-            <Box
-              sx={{
-                width: "100%",
-                maxWidth: 520,
-                minHeight: { xs: 300, sm: 400 },
-                borderRadius: 4,
-                backgroundImage: `url(${bangalore})`,
-                backgroundRepeat: "no-repeat",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-             
-                boxShadow: "0 25px 50px rgba(0,0,0,0.18)",
-                transition: "all 0.5s ease",
-                position: "relative",
-                zIndex: 1,
-                "&:hover": {
-                  transform: "translateY(-10px)",
-                },
-              }}
-            />
           </Box>
         </Box>
       </Container>

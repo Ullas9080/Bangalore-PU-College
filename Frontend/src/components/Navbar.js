@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import logo from "../assets/MainLogo.png";
 import {
   AppBar,
@@ -13,22 +13,28 @@ import {
   ListItemText,
   Divider,
   Typography,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import LoginPopup from "./LoginPopup";
 
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "About Us", href: "#about" },
+  { label: "Home", href: "#" },
+  { label: "About Us", href: "#introduction" },
+
+  { label: "PU Stream", href: "#stream" },
   { label: "Admission", href: "#admission" },
-  { label: "PU Stream", href: "#pu" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Contact Us", href: "#admission" },
 ];
 
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [loginOpen, setLoginOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [openLogin, setOpenLogin] = useState(false);
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -36,53 +42,43 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const handleApplyClick = () => {
+      setOpenLogin(true);
+  };
+
+  const handleCloseLogin = () => {
+    setOpenLogin(false);
+    localStorage.setItem("isLogin", "true");
+  };
+
+  const bgColor = isMobile ? "#ffffff" : scrolled ? "#ffffff" : "transparent";
+  const textColor = isMobile ? "#0f172a" : scrolled ? "#0f172a" : "#ffffff";
+
   return (
     <>
       <AppBar
         position="fixed"
-       
+        elevation={isMobile || scrolled ? 2 : 0}
         sx={{
-          backgroundColor: scrolled ? "#ffffff" : "transparent",
-          color: scrolled ? "#0f172a" : "#ffffff",
+          backgroundColor: bgColor,
+          color: textColor,
           transition: "all 0.35s ease",
-          backdropFilter: scrolled ? "blur(8px)" : "none",
+          backdropFilter: !isMobile && scrolled ? "blur(8px)" : "none",
         }}
       >
         <Toolbar sx={{ height: 80, px: { xs: 2, md: 5 } }}>
           {/* LOGO */}
-        
-<Box sx={{ display: "flex", alignItems: "center", gap: { xs: 1, sm: 1.5 } }}>
-  <img
-    src={logo}
-    alt="Logo"
-    style={{ 
-      height: 45, 
-      transition: "0.3s" 
-    }}
-  
-  />
-  <Box sx={{ minWidth: 0 }}>
-    <Typography
-      sx={{ 
-        fontWeight: 700, 
-        lineHeight: 1.1,
-        fontSize: { xs: "0.85rem", sm: "1rem" } 
-      }}
-    >
-      BANGALORE
-    </Typography>
-    <Typography
-      sx={{ 
-        fontWeight: 600, 
-        letterSpacing: 0.5,
-        fontSize: { xs: "0.65rem", sm: "0.75rem" }, 
-        whiteSpace: "nowrap"
-      }}
-    >
-      TOP PU COLLEGE
-    </Typography>
-  </Box>
-</Box>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+            <img src={logo} alt="Logo" style={{ height: 45 }} />
+            <Box>
+              <Typography sx={{ fontWeight: 700, lineHeight: 1 }}>
+                BANGALORE
+              </Typography>
+              <Typography sx={{ fontSize: "0.75rem", fontWeight: 600 }}>
+                TOP PU COLLEGE
+              </Typography>
+            </Box>
+          </Box>
 
           {/* DESKTOP MENU */}
           <Box
@@ -98,14 +94,9 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 sx={{
-                  color: scrolled ? "#0f172a" : "#ffffff",
+                  color: textColor,
                   fontWeight: 500,
                   textTransform: "none",
-                  px: 2,
-                  "&:hover": {
-                    color: "#7c3aed",
-                    backgroundColor: "transparent",
-                  },
                 }}
               >
                 {item.label}
@@ -113,10 +104,10 @@ export default function Navbar() {
             ))}
           </Box>
 
-          {/* DESKTOP CTA */}
+          {/* DESKTOP APPLY */}
           <Box sx={{ display: { xs: "none", md: "block" } }}>
             <Button
-              onClick={() => setLoginOpen(true)}
+              onClick={handleApplyClick}
               sx={{
                 px: 3,
                 py: 1,
@@ -125,9 +116,6 @@ export default function Navbar() {
                 textTransform: "none",
                 color: "#fff",
                 background: "linear-gradient(135deg,#7c3aed,#5b21b6)",
-                "&:hover": {
-                  background: "linear-gradient(135deg,#6d28d9,#4c1d95)",
-                },
               }}
             >
               Apply Now
@@ -139,7 +127,7 @@ export default function Navbar() {
             onClick={() => setDrawerOpen(true)}
             sx={{
               display: { xs: "flex", md: "none" },
-              color: scrolled ? "#0f172a" : "#ffffff",
+              color: "#0f172a",
               ml: "auto",
             }}
           >
@@ -148,25 +136,20 @@ export default function Navbar() {
         </Toolbar>
       </AppBar>
 
-      {/* LOGIN POPUP */}
-      <LoginPopup open={loginOpen} onClose={() => setLoginOpen(false)} />
-
       {/* MOBILE DRAWER */}
       <Drawer
         anchor="left"
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
-        PaperProps={{
-          sx: {
-            width: 320,
-            bgcolor: "#0f172a",
-            color: "#e5e7eb",
-          },
-        }}
+        PaperProps={{ sx: { width: 320 } }}
       >
         <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-          <Box sx={{ p: 2, textAlign: "center", bgcolor: "#ffffff" }}>
-            <img src={logo} alt="Logo" style={{ height: 55 }} />
+          <Box sx={{ p: 2, display: "flex", alignItems: "center", gap: 1 }}>
+            <img src={logo} alt="Logo" style={{ height: 50 }} />
+            <Box>
+              <Typography fontWeight={700}>BANGALORE</Typography>
+              <Typography fontSize="0.75rem">TOP PU COLLEGE</Typography>
+            </Box>
           </Box>
 
           <Divider />
@@ -177,10 +160,6 @@ export default function Navbar() {
                 <ListItemButton
                   href={item.href}
                   onClick={() => setDrawerOpen(false)}
-                  sx={{
-                    borderRadius: 2,
-                    "&:hover": { bgcolor: "#1e293b" },
-                  }}
                 >
                   <ListItemText primary={item.label} />
                 </ListItemButton>
@@ -192,8 +171,8 @@ export default function Navbar() {
             <Button
               fullWidth
               onClick={() => {
-                setLoginOpen(true);
                 setDrawerOpen(false);
+                handleApplyClick();
               }}
               sx={{
                 py: 1.2,
@@ -208,6 +187,9 @@ export default function Navbar() {
           </Box>
         </Box>
       </Drawer>
+
+      {/* LOGIN POPUP */}
+      <LoginPopup isOpen={openLogin} onClose={handleCloseLogin} />
     </>
   );
 }

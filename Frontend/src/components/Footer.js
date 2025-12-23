@@ -11,7 +11,8 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import XIcon from "@mui/icons-material/X";
-import logo from "../assets/MainLogo.png"
+import logo from "../assets/MainLogo.png";
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -20,59 +21,53 @@ const Footer = () => {
       component="footer"
       id="contact"
       sx={{
-        py: { xs: 8, md: 10 },
+        py: { xs: 7, md: 9 },
         background: "#0f172a",
-        color: "#f3f4f6",
-        borderTop: "1px solid rgba(255,255,255,0.05)",
+        color: "#e2e8f0",
       }}
     >
-      <Container maxWidth="lg">
+      <Container>
         <Stack
           direction={{ xs: "column", md: "row" }}
-          spacing={{ xs: 6, md: 8 }}
+          spacing={{ xs: 2, md: 4 }}
           justifyContent="space-between"
           alignItems={{ xs: "center", md: "flex-start" }}
         >
-      
-          <Box sx={{ flex: 1.2, textAlign: { xs: "center", md: "left" } }}>
-      
-            <Box 
-              sx={{ 
-                display: "flex", 
-                alignItems: "center", 
+          {/* Logo & About */}
+          <Box sx={{ textAlign: { xs: "center", md: "left" }, maxWidth: { md: 360 } }}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
                 justifyContent: { xs: "center", md: "flex-start" },
-                gap: { xs: 1.5, sm: 2 },
-                mb: 3 
+                gap: 2,
+                mb: 3,
               }}
             >
-              <img
+              <Box
+                component="img"
                 src={logo}
-                alt="Logo"
-                style={{ 
-                  height: 50, 
-              
-                  transition: "0.3s" 
-                }}
+                alt="GetMyCollege Logo"
+                sx={{ height: 48, borderRadius: 1 }}
               />
-              <Box sx={{ minWidth: 0, textAlign: "left" }}>
+              <Box>
                 <Typography
-                  sx={{ 
-                    fontWeight: 700, 
-                    lineHeight: 1.1,
-                    fontSize: { xs: "0.95rem", sm: "1.1rem" },
-                    color: "#fff",
-                    letterSpacing: "0.5px"
+                  sx={{
+                    fontWeight: 800,
+                    fontSize: { xs: "1.1rem", sm: "1.25rem" },
+                    color: "#ffffff",
+                    letterSpacing: "0.5px",
+                    lineHeight: 1,
                   }}
                 >
                   BANGALORE
                 </Typography>
                 <Typography
-                  sx={{ 
-                    fontWeight: 600, 
-                    letterSpacing: 1,
-                    fontSize: { xs: "0.7rem", sm: "0.75rem" }, 
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: { xs: "0.75rem", sm: "0.8rem" },
                     color: "#94a3b8",
-                    whiteSpace: "nowrap"
+                    letterSpacing: "1px",
                   }}
                 >
                   TOP PU COLLEGE
@@ -80,45 +75,74 @@ const Footer = () => {
               </Box>
             </Box>
 
-            <Typography variant="body2" sx={{ mb: 3, color: "#94a3b8", lineHeight: 1.7, maxWidth: 320 }}>
-              Connecting students with premier educational institutions in Bengaluru. Your future starts with the right choice.
+            <Typography
+              variant="body2"
+              sx={{
+                color: "#94a3b8",
+                lineHeight: 1.7,
+                mb: 3,
+                fontSize: "0.95rem",
+              }}
+            >
+              Connecting students with premier pre-university colleges in Bengaluru. Your path to excellence begins here.
             </Typography>
 
-            {/* SOCIAL ICONS */}
+            {/* Social Icons */}
             <Stack direction="row" spacing={1.5} justifyContent={{ xs: "center", md: "flex-start" }}>
               {[InstagramIcon, FacebookIcon, LinkedInIcon, XIcon].map((Icon, index) => (
-                <IconButton 
+                <IconButton
                   key={index}
                   size="small"
-                  sx={{ 
-                    color: "#cbd5e1", 
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    "&:hover": { color: "#fff", bgcolor: "#4f46e5", borderColor: "#4f46e5" },
-                    transition: "0.3s"
+                  aria-label={Icon.displayName}
+                  sx={{
+                    color: "#cbd5e1",
+                    border: "1px solid rgba(124, 58, 237, 0.2)",
+                    "&:hover": {
+                      color: "#ffffff",
+                      bgcolor: "primary.main",
+                      borderColor: "primary.main",
+                    },
                   }}
                 >
-                  <Icon fontSize="inherit" />
+                  <Icon fontSize="small" />
                 </IconButton>
               ))}
             </Stack>
           </Box>
 
-          {/* LINKS COLUMNS */}
-          <Stack 
-            direction={{ xs: "column", sm: "row" }} 
-            spacing={{ xs: 4, sm: 10 }} 
-            sx={{ flex: 2, width: { xs: "100%", md: "auto" } }}
+          {/* Links & Contact */}
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={{ xs: 5, sm: 10 }}
             justifyContent={{ xs: "center", md: "flex-end" }}
             textAlign={{ xs: "center", sm: "left" }}
           >
             {/* Campus Info */}
             <Box>
-              <Typography sx={{ fontWeight: 700, mb: 3, fontSize: "0.85rem", letterSpacing: 1.5, color: "#6366f1", textTransform: "uppercase" }}>
+              <Typography
+                sx={{
+                  fontWeight: 700,
+                  mb: 2.5,
+                  fontSize: "0.85rem",
+                  letterSpacing: "1.5px",
+                  color: "primary.light",
+                  textTransform: "uppercase",
+                }}
+              >
                 Campus Info
               </Typography>
-              <Stack spacing={2}>
+              <Stack spacing={1.8}>
                 {["Admission Policies", "Anti-Ragging", "FAQs", "Academic Regulations"].map((text) => (
-                  <Link key={text} href="#" underline="none" sx={{ color: "#94a3b8", fontSize: "0.9rem", "&:hover": { color: "#fff" }, transition: "0.2s" }}>
+                  <Link
+                    key={text}
+                    href="#"
+                    underline="none"
+                    sx={{
+                      color: "#94a3b8",
+                      fontSize: "0.92rem",
+                      "&:hover": { color: "#ffffff" },
+                    }}
+                  >
                     {text}
                   </Link>
                 ))}
@@ -127,27 +151,45 @@ const Footer = () => {
 
             {/* Contact Info */}
             <Box>
-              <Typography sx={{ fontWeight: 700, mb: 3, fontSize: "0.85rem", letterSpacing: 1.5, color: "#6366f1", textTransform: "uppercase" }}>
+              <Typography
+                sx={{
+                  fontWeight: 700,
+                  mb: 2.5,
+                  fontSize: "0.85rem",
+                  letterSpacing: "1.5px",
+                  color: "primary.light",
+                  textTransform: "uppercase",
+                }}
+              >
                 Contact Us
               </Typography>
-              <Stack spacing={2}>
-                <Typography sx={{ color: "#94a3b8", fontSize: "0.9rem" }}>
+              <Stack spacing={1.8}>
+                <Typography sx={{ color: "#94a3b8", fontSize: "0.92rem" }}>
                   info@getmycollege.com
                 </Typography>
-                <Typography sx={{ color: "#94a3b8", fontSize: "0.9rem" }}>
-                  +91 12345 67890
+                <Typography sx={{ color: "#94a3b8", fontSize: "0.92rem" }}>
+                  +91 8867325152
                 </Typography>
-                <Typography sx={{ color: "#94a3b8", fontSize: "0.9rem", maxWidth: 200 }}>
-                  123 Education Lane, Bangalore, KA
+                <Typography sx={{ color: "#94a3b8", fontSize: "0.92rem", maxWidth: 220 }}>
+                GetMyCollege, Basavanagudi Circle,<br />
+                Bangalore, Karnataka-560004
                 </Typography>
               </Stack>
             </Box>
           </Stack>
         </Stack>
 
-        <Divider sx={{ mt: 8, mb: 4, borderColor: "rgba(255,255,255,0.05)" }} />
+        <Divider sx={{ my: 7, borderColor: "rgba(255,255,255,0.08)" }} />
 
-        <Typography variant="caption" sx={{ display: "block", textAlign: "center", color: "#64748b", letterSpacing: 0.5 }}>
+        <Typography
+          variant="caption"
+          sx={{
+            display: "block",
+            textAlign: "center",
+            color: "#64748b",
+            fontSize: "0.85rem",
+          }}
+        >
           © {currentYear} GetMyCollege. All rights reserved.
         </Typography>
       </Container>

@@ -1,157 +1,285 @@
-import { useState } from "react";
 import {
   Dialog,
-  Box,
+  Card,
+  CardContent,
   TextField,
-  Button,
   Typography,
-  Stack,
-  IconButton,
+  Button,
+  Box,
+  Snackbar,
+  Alert,
+  CircularProgress,
+  useMediaQuery,
   Fade,
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import logo from "../assets/logo.webp";
+import { useTheme } from "@mui/material/styles";
+import SendIcon from "@mui/icons-material/Send";
+import axios from "axios";
+import { useState } from "react";
+import logo from "../assets/MainLogo.png";
 
-const LoginPopup = ({ open, onClose }) => {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
+const LoginPopup = ({ isOpen, onClose }) => {
+  const theme = useTheme();
+  const mobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [nameError, setNameError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
   });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    if (name === "phone" && value !== "" && !/^\d+$/.test(value)) return;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const showSnackbar = (message, severity = "success") => {
+    setSnackbar({ open: true, message, severity });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone) {
-      alert("Please fill in all fields");
+  const validateName = (value) => {
+    if (!value.trim()) return setNameError("Name required"), false;
+    if (!/^[A-Za-z\s]+$/.test(value)) return setNameError("Only letters allowed"), false;
+    if (value.trim().length < 3) return setNameError("Too short"), false;
+    setNameError("");
+    return true;
+  };
+
+  const validatePhone = (value) => {
+    if (!value) return setPhoneError("Phone required"), false;
+    if (!/^\d{10}$/.test(value)) return setPhoneError("10 digits only"), false;
+    if (!/^[6-9]/.test(value)) return setPhoneError("Must start with 6-9"), false;
+    setPhoneError("");
+    return true;
+  };
+
+  const handleNameChange = (e) => {
+    const val = e.target.value;
+    setName(val);
+    validateName(val);
+  };
+
+  const handlePhoneChange = (e) => {
+    const val = e.target.value.replace(/\D/g, "").slice(0, 10);
+    setPhone(val);
+    validatePhone(val);
+  };
+
+  const handleSubmit = async () => {
+    if (submitted) return;
+    if (!validateName(name) || !validatePhone(phone)) {
+      showSnackbar("Please fix errors", "error");
       return;
     }
-    console.log("Application Submitted:", formData);
-    onClose();
+
+    setLoading(true);
+    setSubmitted(true);
+
+    try {
+      await axios.post(
+        "https://gmc.getmycollege.com/university/addExternalSourceLead",
+        {
+          name: name.trim(),
+          phone,
+          leadType: "Bangalore Top PU University",
+          leadFlag: "Paid",
+        },
+        { headers: { "Content-Type": "application/json" } }
+      );
+
+      localStorage.setItem("isLogin", "true");
+
+      showSnackbar("Thank you! We'll call you soon.", "success");
+
+      setName("");
+      setPhone("");
+
+      setTimeout(() => {
+        onClose();
+        setSubmitted(false);
+      }, 2500);
+    } catch (error) {
+      showSnackbar(
+        error.response?.data?.message || "Failed. Try again.",
+        "error"
+      );
+      setSubmitted(false);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleKeyPress = (e) => {
+    if (
+      e.key === "Enter" &&
+      !loading &&
+      !submitted &&
+      !nameError &&
+      !phoneError &&
+      name &&
+      phone
+    ) {
+      handleSubmit();
+    }
   };
 
   return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      maxWidth="xs"
-      fullWidth
-      TransitionComponent={Fade}
-      PaperProps={{
-        sx: {
-          borderRadius: { xs: 2, sm: 4 },
-          m: 2, 
-          position: "relative",
-          overflow: "visible",
-        },
-      }}
-    >
-      {/* Close Button */}
-      <IconButton
-        onClick={onClose}
+    <>
+      <Dialog
+        open={isOpen}
+        onClose={() => {}}
+        fullScreen={mobile}
+        TransitionComponent={Fade}
+        scroll="paper"
         sx={{
-          position: "absolute",
-          right: 8,
-          top: 8,
-          color: "text.secondary",
+          "& .MuiDialog-container": {
+            alignItems: "center",
+            justifyContent: "center",
+          },
+          "& .MuiDialog-paper": {
+            margin: 0,
+            width: "100%",
+            maxWidth: 380,
+            height: "auto",
+            maxHeight: "95vh",
+            borderRadius: mobile ? 0 : 3,
+            overflow: "hidden",
+            boxShadow: "0 10px 40px rgba(0,0,0,0.15)",
+          },
         }}
       >
-        <CloseIcon fontSize="small" />
-      </IconButton>
-
-      <Box sx={{ px: { xs: 3, sm: 4 }, py: { xs: 4, sm: 5 } }}>
-        {/* Logo Container */}
-        <Box sx={{ textAlign: "center", mb: 3 }}>
-          <img 
-            src={logo} 
-            alt="Logo" 
-            style={{ 
-                height: 50, 
-                maxWidth: "100%", 
-                objectFit: "contain" 
-            }} 
-          />
-        </Box>
-
-        {/* Title Section */}
-        <Box sx={{ mb: 4, textAlign: "center" }}>
-          <Typography
-            variant="h5"
-            fontWeight={800}
-            sx={{ 
-                color: "#1e293b", 
-                fontSize: { xs: "1.25rem", sm: "1.5rem" },
-                mb: 1 
-            }}
-          >
-            Apply for Admission
-          </Typography>
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            sx={{ px: { xs: 2, sm: 0 } }}
-          >
-            Leave your details and our counselor will contact you shortly.
-          </Typography>
-        </Box>
-
-        {/* Form Section */}
-        <Stack component="form" spacing={2.5}>
-          <TextField
-            label="Full Name"
-            name="name"
-            required
-            value={formData.name}
-            onChange={handleChange}
-            fullWidth
-            variant="outlined"
-            placeholder="Enter your full name"
-            sx={{ "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
-          />
-
-          <TextField
-            label="Phone Number"
-            name="phone"
-            required
-            type="tel"
-            inputProps={{ maxLength: 10 }}
-            value={formData.phone}
-            onChange={handleChange}
-            fullWidth
-            variant="outlined"
-            placeholder="10-digit mobile number"
-            sx={{ "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
-          />
-
-          <Button
-            variant="contained"
-            fullWidth
-            onClick={handleSubmit}
-            size="large"
+        <Card sx={{ height: "100%", borderRadius: mobile ? 0 : 3, overflow: "hidden" }}>
+          <CardContent
             sx={{
-              mt: 1,
-              py: 1.5,
-              borderRadius: 2,
-              fontWeight: 700,
-              fontSize: "1rem",
-              textTransform: "none",
-              background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)",
-              boxShadow: "0 10px 15px -3px rgba(99, 102, 241, 0.3)",
-              "&:hover": {
-                background: "linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)",
-                boxShadow: "0 20px 25px -5px rgba(99, 102, 241, 0.4)",
-              },
+              p: { xs: 3.5, sm: 4.5 },
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
             }}
           >
-            Submit Application
-          </Button>
-        </Stack>
-      </Box>
-    </Dialog>
+            {/* Flexible Header */}
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexDirection: mobile ? "column" : "row",
+                gap: 2,
+                mb: 3,
+                textAlign: { xs: "center", sm: "left" },
+              }}
+            >
+              <Box
+                component="img"
+                src={logo}
+                alt="Logo"
+                sx={{ height: 60, width: "auto", objectFit: "contain" }}
+              />
+              <Box>
+                <Typography variant="h5" fontWeight={700} color="#1e293b">
+                  Admission Enquiry
+                </Typography>
+                <Typography variant="body2" color="#64748b" mt={0.5}>
+                  Quick callback request
+                </Typography>
+              </Box>
+            </Box>
+
+            {/* Form Fields */}
+            <TextField
+              label="Full Name"
+              fullWidth
+              size="medium"
+              value={name}
+              onChange={handleNameChange}
+              onKeyPress={handleKeyPress}
+              error={!!nameError}
+              helperText={nameError}
+              disabled={loading || submitted}
+              sx={{ mb: 2.5, "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
+            />
+
+            <TextField
+              label="Phone Number"
+              fullWidth
+              size="medium"
+              value={phone}
+              onChange={handlePhoneChange}
+              onKeyPress={handleKeyPress}
+              error={!!phoneError}
+              helperText={phoneError || "10-digit mobile number"}
+              placeholder="9876543210"
+              disabled={loading || submitted}
+              sx={{ mb: 3.5, "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
+            />
+
+            {/* Submit Button */}
+            <Button
+              fullWidth
+              variant="contained"
+              size="large"
+              onClick={handleSubmit}
+              disabled={
+                loading ||
+                submitted ||
+                !!nameError ||
+                !!phoneError ||
+                !name.trim() ||
+                !phone
+              }
+              sx={{
+                py: 1.6,
+                borderRadius: 2.5,
+                textTransform: "none",
+                fontWeight: 600,
+                fontSize: "1.05rem",
+                bgcolor: "#2563eb",
+                "&:hover": { bgcolor: "#1d4ed8" },
+                boxShadow: "0 6px 16px rgba(37,99,235,0.3)",
+              }}
+              startIcon={!loading && !submitted && <SendIcon />}
+            >
+              {loading ? (
+                <CircularProgress size={24} color="inherit" />
+              ) : submitted ? (
+                "Submitted ✓"
+              ) : (
+                "Get Callback"
+              )}
+            </Button>
+
+            {/* Footer */}
+            <Typography
+              variant="caption"
+              color="#94a3b8"
+              display="block"
+              textAlign="center"
+              mt={3}
+            >
+              Your details are safe and secure.
+            </Typography>
+          </CardContent>
+        </Card>
+      </Dialog>
+
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={4000}
+        onClose={() => setSnackbar({ ...snackbar, open: false })}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          severity={snackbar.severity}
+          variant="filled"
+          onClose={() => setSnackbar({ ...snackbar, open: false })}
+          sx={{ borderRadius: 2, minWidth: 280 }}
+        >
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
+    </>
   );
 };
 

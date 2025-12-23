@@ -1,4 +1,6 @@
-
+import { useState } from "react";
+import axios from "axios";
+import logo from "../assets/MainLogo.png"
 import {
   Box,
   Container,
@@ -6,230 +8,314 @@ import {
   TextField,
   MenuItem,
   Button,
-  Grid,
   InputAdornment,
+  Snackbar,
+  Alert,
+  CircularProgress,
 } from "@mui/material";
 
-import SchoolIcon from "@mui/icons-material/School";
 import PersonIcon from "@mui/icons-material/Person";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
-import addmission from "../assets/admission.avif"
+
+import admission from "../assets/admission.avif";
 
 const Admission = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    stream: "",
+  });
+
+  const [errors, setErrors] = useState({
+    name: "",
+    email: "",
+    phone: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
+  });
+
+  const showSnackbar = (message, severity = "success") => {
+    setSnackbar({ open: true, message, severity });
+  };
+
+  const validateName = (name) => {
+    if (!name.trim()) return "Name is required";
+    if (!/^[A-Za-z\s]+$/.test(name)) return "Only letters allowed";
+    if (name.length < 3) return "Minimum 3 characters";
+    return "";
+  };
+
+  const validatePhone = (phone) => {
+    if (!phone.trim()) return "Phone number required";
+    if (!/^\d{10}$/.test(phone)) return "Enter 10-digit number";
+    if (!/^[6-9]/.test(phone)) return "Must start with 6-9";
+    return "";
+  };
+
+  const validateEmail = (email) => {
+    if (!email.trim()) return "Email required";
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!regex.test(email)) return "Invalid email";
+    return "";
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    let processedValue = value;
+
+    if (name === "phone") {
+      processedValue = value.replace(/\D/g, "").slice(0, 10);
+    }
+
+    setFormData((prev) => ({ ...prev, [name]: processedValue }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    let error = "";
+
+    if (name === "name") error = validateName(value);
+    if (name === "email") error = validateEmail(value);
+    if (name === "phone") error = validatePhone(value);
+
+    setErrors((prev) => ({ ...prev, [name]: error }));
+  };
+
+  const handleSubmit = async () => {
+    const nameError = validateName(formData.name);
+    const phoneError = validatePhone(formData.phone);
+    const emailError = validateEmail(formData.email);
+
+    if (nameError || phoneError || emailError) {
+      setErrors({
+        name: nameError,
+        phone: phoneError,
+        email: emailError,
+      });
+      showSnackbar("Please fix the errors", "error");
+      return;
+    }
+
+    const payload = {
+      name: formData.name.trim(),
+      phone: formData.phone,
+      email: formData.email,
+      stream: formData.stream,
+      leadType: "Bangalore Top PU University",
+      leadFlag: "Paid",
+    };
+
+    setLoading(true);
+
+    try {
+      const res = await axios.post(
+        "https://gmc.getmycollege.com/university/addExternalSourceLead",
+        payload,
+        { headers: { "Content-Type": "application/json" } }
+      );
+
+      if (res.status >= 200 && res.status < 300) {
+        showSnackbar("Enquiry submitted successfully", "success");
+        setFormData({ name: "", email: "", phone: "", stream: "" });
+      }
+    } catch {
+      showSnackbar("Submission failed. Try again later.", "error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <Box
       id="admission"
       sx={{
-       
-        minHeight: { xs: "auto", md: "100vh" },
-        width: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        position: "relative",
-        py: { xs: 10, md: 12 }, 
-        backgroundImage:`url(${addmission})`,
-        backgroundRepeat: "no-repeat",
+        minHeight: "100vh",
+        backgroundImage: `url(${admission})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
-        backgroundAttachment: { xs: "scroll", md: "fixed" },
-        overflow: "hidden",
+        position: "relative",
+        py: { xs: 8, md: 12 },
       }}
     >
-      
+      {/* Overlay */}
       <Box
         sx={{
           position: "absolute",
           inset: 0,
-          background: {
-            xs: "linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.7))",
-            md: "rgba(0,0,0,0.6)",
-          },
-          zIndex: 1,
+          bgcolor: "rgba(0,0,0,0.65)",
         }}
       />
 
-      <Container sx={{ zIndex: 2, position: "relative" }}>
-        <Grid 
-          container 
-          spacing={{ xs: 6, lg: 10 }} 
-          alignItems="center"
-          justifyContent="center"
+      <Container sx={{ position: "relative", zIndex: 2 }}>
+        {/* FLEX ONLY ON DESKTOP */}
+        <Box
+          sx={{
+            display: { xs: "block", md: "flex" },
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 6,
+          }}
         >
-         
-          <Grid size={{xs:12,md:6}}  data-aos="fade-right">
-            <Box 
-              sx={{ 
-                textAlign: { xs: "center", md: "left" },
-                color: "#fff" 
-              }}
-            >
-              <Typography
-                variant="h2"
-                sx={{
-                  fontWeight: 800,
-                  fontSize: { xs: "2.2rem", sm: "2.8rem", md: "3.2rem" },
-                  lineHeight: 1.2,
-                  mb: 2,
-                  textShadow: "0 4px 12px rgba(0,0,0,0.5)",
-                }}
-              >
-                Start Your <Box component="span" sx={{ color: "#a78bfa" }}>Journey</Box> With Us
-              </Typography>
-              
-              <Box 
-                sx={{ 
-                  width: { xs: "60px", md: "80px" }, 
-                  height: "5px", 
-                  bgcolor: "#9333ea", 
-                  mb: 4, 
-                  mx: { xs: "auto", md: 0 },
-                  borderRadius: "2px"
-                }} 
-              />
-
-              <Typography
-                sx={{
-                  fontSize: { xs: "1rem", md: "1.15rem" },
-                  color: "#d1d5db",
-                  maxWidth: { xs: "100%", md: "540px" },
-                  lineHeight: 1.8,
-                }}
-              >
-                Join Bengaluru's premier educational network. We provide a 
-                holistic environment that nurtures academic excellence, 
-                personal growth, and future-ready skills.
-              </Typography>
-            </Box>
-          </Grid>
-
-    
-          <Grid
-           size={{xs:12,sm:10,md:5,lg:4}}
-            data-aos="fade-left"
+          {/* LEFT CONTENT */}
+          <Box
+            sx={{
+              width: { xs: "100%", md: "50%" },
+              color: "#fff",
+              textAlign: { xs: "center", md: "left" },
+              mb: { xs: 6, md: 0 },
+            }}
           >
-            <Box
-              sx={{
-                backgroundColor: "#ffffff",
-                borderRadius: 4,
-                p: { xs: 3, md: 4 },
-                boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
-                width: "100%", 
+            <Typography
+              variant="h3"
+              sx={{ fontWeight: 800, mb: 3, lineHeight: 1.2 }}
+            >
+              Begin Your{" "}
+              <Box component="span" sx={{ color: "#a78bfa" }}>
+                Academic
+              </Box>{" "}
+              Excellence
+            </Typography>
+
+            <Typography sx={{ color: "#e2e8f0", lineHeight: 1.8 }}>
+              Join one of Bengaluru’s leading institutions and take the first
+              step towards a successful academic future.
+            </Typography>
+          </Box>
+
+          {/* RIGHT FORM */}
+          <Box
+            sx={{
+              width: { xs: "100%", md: "45%" },
+              bgcolor: "#fff",
+              p: 4,
+              borderRadius: 3,
+              boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
+            }}
+          >
+            <Typography
+              variant="h5"
+              fontWeight={700}
+              mb={3}
+              textAlign="center"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              gap={1}
+            >
+                <img src={logo} alt="Logo" style={{ height: 45 }} />
+              Admission Enquiry
+            </Typography>
+
+            <TextField
+              fullWidth
+              label="Full Name"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              error={!!errors.name}
+              helperText={errors.name}
+              margin="normal"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <PersonIcon />
+                  </InputAdornment>
+                ),
+              }}
+            />
+
+            <TextField
+              fullWidth
+              label="Email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              error={!!errors.email}
+              helperText={errors.email}
+              margin="normal"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <EmailIcon />
+                  </InputAdornment>
+                ),
+              }}
+            />
+
+            <TextField
+              fullWidth
+              label="Phone"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              error={!!errors.phone}
+              helperText={errors.phone}
+              margin="normal"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <PhoneIcon />
+                  </InputAdornment>
+                ),
+              }}
+            />
+
+            <TextField
+              select
+              fullWidth
+              label="Preferred Stream"
+              name="stream"
+              value={formData.stream}
+              onChange={handleChange}
+              margin="normal"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <MenuBookIcon />
+                  </InputAdornment>
+                ),
               }}
             >
-              <Typography
-                variant="h5"
-                sx={{
-                  fontWeight: 700,
-                  mb: 3,
-                  color: "#1f2937",
-                  textAlign: "center",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 1.5,
-                }}
-              >
-                <SchoolIcon sx={{ color: "#7c3aed" }} />
-                Enquiry Form
-              </Typography>
+              <MenuItem value="Science">Science</MenuItem>
+              <MenuItem value="Commerce">Commerce</MenuItem>
+              <MenuItem value="Arts">Arts</MenuItem>
+            </TextField>
 
-              <Grid container spacing={2.5}>
-                <Grid     size={{xs:12}}>
-                  <TextField
-                    fullWidth
-                    label="Full Name"
-                    placeholder="John Doe"
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <PersonIcon sx={{ color: "#9ca3af" }} />
-                        </InputAdornment>
-                      ),
-                    }}
-                  />
-                </Grid>
-
-                <Grid     size={{xs:12}}>
-                  <TextField
-                    fullWidth
-                    label="Email Address"
-                    type="email"
-                    placeholder="example@mail.com"
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <EmailIcon sx={{ color: "#9ca3af" }} />
-                        </InputAdornment>
-                      ),
-                    }}
-                  />
-                </Grid>
-
-                <Grid     size={{xs:12}}>
-                  <TextField
-                    fullWidth
-                    label="Phone Number"
-                    placeholder="+91 00000 00000"
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <PhoneIcon sx={{ color: "#9ca3af" }} />
-                        </InputAdornment>
-                      ),
-                    }}
-                  />
-                </Grid>
-
-                <Grid     size={{xs:12}}>
-                  <TextField
-                    select
-                    fullWidth
-                    label="Select Stream"
-                    defaultValue=""
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <MenuBookIcon sx={{ color: "#9ca3af" }} />
-                        </InputAdornment>
-                      ),
-                    }}
-                  >
-                    <MenuItem value="Science">Science (PCMB/PCMC)</MenuItem>
-                    <MenuItem value="Commerce">Commerce (CEBA/CSBA)</MenuItem>
-                    <MenuItem value="Arts">Arts</MenuItem>
-                  </TextField>
-                </Grid>
-
-                <Grid     size={{xs:12}}>
-                  <Button
-                    variant="contained"
-                    fullWidth
-                    size="large"
-                    sx={{
-                      mt: 1,
-                      py: 1.8,
-                      borderRadius: 2,
-                      fontWeight: 700,
-                      fontSize: "1rem",
-                      textTransform: "none",
-                      background: "linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)",
-                      "&:hover": {
-                        background: "linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%)",
-                        boxShadow: "0 10px 15px -3px rgba(124, 58, 237, 0.4)",
-                      },
-                    }}
-                  >
-                    Submit Enquiry
-                  </Button>
-                </Grid>
-              </Grid>
-            </Box>
-          </Grid>
-        </Grid>
+            <Button
+              fullWidth
+              variant="contained"
+              sx={{ mt: 3, py: 1.5 }}
+              onClick={handleSubmit}
+              disabled={loading}
+            >
+              {loading ? <CircularProgress size={22} /> : "Submit Enquiry"}
+            </Button>
+          </Box>
+        </Box>
       </Container>
+
+      {/* Snackbar */}
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={5000}
+        onClose={() => setSnackbar({ ...snackbar, open: false })}
+      >
+        <Alert severity={snackbar.severity} variant="filled">
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 };

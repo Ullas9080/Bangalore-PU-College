@@ -1,114 +1,114 @@
 import { Box, Grid, Typography, Container } from "@mui/material";
-import { courses } from "../config/data";
+import { streams } from "../config/data";
 import StreamCard from "./Card";
 
-const Stream = () => {
+const StreamsSection = () => {
   return (
     <Box
-      id="pu"
+    id="stream"
+      component="section"
       sx={{
-        py: { xs: 3, md: 6 },
-        background: "linear-gradient(180deg, #f8faff 0%, #ffffff 100%)",
+        py: { xs: 2, md: 4 },
+        position: "relative",
         overflow: "hidden",
-        display:"flex",
-        alignItems:"center",
-        justifyContent:"center"
       }}
     >
-      <Container >
-        {/* SECTION HEADER */}
+      <Box
+        sx={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "60%",
+          background:
+            "linear-gradient(to bottom, #f8f7ff 0%, transparent 100%)",
+          opacity: 0.6,
+          pointerEvents: "none",
+        }}
+      />
+
+      <Container>
+        {/* HEADER */}
         <Box
-          sx={{ 
-            mb: { xs: 6, md: 8 }, 
-            textAlign: "center" 
+          sx={{
+            textAlign: "center",
+            mb: { xs: 4, md: 6 },
           }}
-          data-aos="fade-down"
+          data-aos="fade-up"
         >
           <Typography
             variant="overline"
             sx={{
-              color: "#4f46e5",
+              color: "#7c3aed",
               fontWeight: 700,
-              letterSpacing: 2,
-              mb: 1,
+              letterSpacing: 3,
+              fontSize: "0.95rem",
               display: "block",
             }}
           >
-            Choose Your Path
+            Discover Your Future
           </Typography>
 
           <Typography
-            variant="h2"
+            variant="h1"
             sx={{
-              position: "relative",
-              fontWeight: 800,
+              mt: 2,
+              fontWeight: 900,
+              fontSize: { xs: "2.75rem", sm: "3.5rem", md: "4.5rem" },
               color: "#0f172a",
-              mb: 2,
-              fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" },
-              display: "inline-block",
-              "&::after": {
-                content: '""',
-                position: "absolute",
-                bottom: -10,
-                left: "50%",
-                transform: "translateX(-50%)",
-                width: "60px",
-                height: "4px",
-                background: "#4f46e5",
-                borderRadius: "2px",
-              },
+              lineHeight: 1.1,
             }}
           >
-            Popular PU Streams
+            <Box component="span" sx={{ color: "#7c3aed" }}>
+              Pre-University
+            </Box>{" "}
+            Streams
           </Typography>
 
           <Typography
+            variant="h5"
             sx={{
-              color: "#64748b",
-              maxWidth: 600,
-              mx: "auto",
-              fontSize: { xs: "1rem", md: "1.1rem" },
-              lineHeight: 1.6,
               mt: 3,
+              color: "#4b5563",
+              maxWidth: 800,
+              mx: "auto",
+              fontWeight: 400,
+              lineHeight: 1.7,
             }}
           >
-            Explore academic streams designed to build strong foundations and
-            guide students toward successful global careers.
+            Select the perfect stream that aligns with your passion and career
+            goals. Build a solid academic foundation for top universities and
+            thriving global opportunities.
           </Typography>
         </Box>
 
-        {/* CARDS GRID */}
-        <Grid 
-          container 
-          spacing={{ xs: 4, md: 4 }} 
-          justifyContent="center" 
-          alignItems="stretch" 
-        >
-          {courses.map((item, index) => (
+        <Grid container spacing={5} justifyContent="center" alignItems="center">
+          {streams.map((stream, index) => (
             <Grid
-              key={item.id || index}
-            
-              size={{ xs: 12, sm: 8, md: 4 }} 
-              sx={{ 
-                display: "flex", 
+              size={{ xs: 12, sm: 6, md: 4 }}
+              sx={{
+                display: "flex",
+                alignItems: "center",
                 justifyContent: "center",
+                 py:{xs:4,md:6},
+                  width: "100%",
+                  height: "100%",
+                  bgcolor: "#ddd6fe",
+                  borderRadius:4
               }}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
+              key={stream.id}
+              data-aos="zoom-in-up"
+              data-aos-delay={index * 150}
+              data-aos-duration="800"
             >
-              <Box 
-                sx={{ 
-                  width: "100%", 
-                  maxWidth: { xs: 400, md: "100%" },
-                  display: "flex" 
-                }}
-              >
-                <StreamCard
-                  title={item.title}
-                  image={item.image}
-                  bullets={item.bullets}
-                />
-              </Box>
+    
+              <StreamCard
+                title={stream.title}
+                subtitle={stream.subtitle}
+                bullets={stream.bullets}
+                color={stream.color}
+                image={stream.image}
+              />
             </Grid>
           ))}
         </Grid>
@@ -117,4 +117,4 @@ const Stream = () => {
   );
 };
 
-export default Stream;
+export default StreamsSection;

@@ -5,20 +5,38 @@ import Stream from "../components/Stream";
 import Footer from "../components/Footer";
 import Introduction from "../components/Introduction";
 import Admission from "../components/Admission";
+import LoginPopup from "../components/LoginPopup";
+import { useEffect, useState } from "react";
 
 const Home = () => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const isLogin = localStorage.getItem("isLogin");
+
+    if (!isLogin) {
+      const timer = setTimeout(() => {
+        setOpen(true);
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, []);
   return (
-    <div>
+    <>
       <Hero />
-  
+
+     
+
+      <Introduction />
       <Stream />
-          <Introduction />
-       <College />
+      <College />
       <Stats />
-     <Admission/>
+      <Admission />
+      <LoginPopup isOpen={open} onClose={() => setOpen(false)} />
 
       <Footer />
-    </div>
+    </>
   );
 };
 

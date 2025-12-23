@@ -92,24 +92,25 @@ const StreamCard = ({ title, image, bullets }) => {
 export default StreamCard;
 
 
+
 export const CollegeCd = ({ title, image, bullets, link }) => {
   return (
     <Paper
       elevation={0}
       data-aos="fade-up"
       sx={{
-        p: 3,
+        p: { xs: 2.5, md: 3 },
         height: "100%",
-        width: "100%",  
         display: "flex",
         flexDirection: "column",
-        borderRadius: 4,
-        border: "1px solid #e5e7eb",
+        borderRadius: 3,
+        border: "1px solid",
+        borderColor: "grey.200",
         transition: "all 0.3s ease",
         "&:hover": {
-          borderColor: "#4f46e5",
-          boxShadow: "0 12px 24px -10px rgba(79, 70, 229, 0.15)",
-          transform: "translateY(-5px)",
+          borderColor: "primary.main",
+          boxShadow: "0 12px 30px -10px rgba(124, 58, 237, 0.15)",
+          transform: "translateY(-6px)",
         },
       }}
     >
@@ -117,11 +118,11 @@ export const CollegeCd = ({ title, image, bullets, link }) => {
       <Box
         sx={{
           width: "100%",
-          height: "200px",
-          borderRadius:4,
+          height: { xs: 160, md: 180 },
+          borderRadius: 3,
           overflow: "hidden",
           mb: 2,
-          backgroundColor: "#f3f4f6",
+          bgcolor: "grey.100",
           flexShrink: 0,
         }}
       >
@@ -129,27 +130,35 @@ export const CollegeCd = ({ title, image, bullets, link }) => {
           component="img"
           src={image}
           alt={title}
-          sx={{ width: "100%", height: "100%", objectFit: "cover" }}
+          sx={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transition: "transform 0.4s ease",
+            "&:hover": { transform: "scale(1.05)" },
+          }}
         />
       </Box>
 
+      {/* Title */}
       <Typography
         variant="h6"
         sx={{
-          fontWeight: 700,
+          fontWeight: 800,
+          color: "#0f172a",
           mb: 1.5,
-          color: "#111827",
-          minHeight: "3.2rem",
+          lineHeight: 1.3,
           display: "-webkit-box",
           WebkitLineClamp: 2,
           WebkitBoxOrient: "vertical",
           overflow: "hidden",
-          lineHeight: 1.2,
+          fontSize: { xs: "1.1rem", md: "1.2rem" },
         }}
       >
         {title}
       </Typography>
 
+      {/* Bullets */}
       <Box component="ul" sx={{ p: 0, m: 0, listStyle: "none", flexGrow: 1 }}>
         {bullets.map((bullet, idx) => (
           <Box
@@ -158,36 +167,40 @@ export const CollegeCd = ({ title, image, bullets, link }) => {
             sx={{
               display: "flex",
               alignItems: "flex-start",
-              gap: 1.5,
+              gap: 1.2,
               mb: 1,
             }}
           >
             <Box
               sx={{
-                width: 18,
-                height: 18,
-                borderRadius: "4px",
-                backgroundColor: "#eef2ff",
+                width: 16,
+                height: 16,
+                borderRadius: "50%",
+                bgcolor: "primary.light",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 flexShrink: 0,
-                mt: 0.2,
+                mt: 0.3,
               }}
             >
-              <Typography sx={{ fontSize: "10px", color: "#4f46e5", fontWeight: "bold" }}>
+              <Typography
+                sx={{
+                  fontSize: "10px",
+                  color: "primary.main",
+                  fontWeight: "bold",
+                }}
+              >
                 ✓
               </Typography>
             </Box>
             <Typography
-              variant="caption"
+              variant="body2"
               sx={{
                 color: "#4b5563",
                 fontWeight: 500,
-                display: "-webkit-box",
-                WebkitLineClamp: 1,
-                WebkitBoxOrient: "vertical",
-                overflow: "hidden",
+                fontSize: { xs: "0.85rem", md: "0.9rem" },
+                lineHeight: 1.4,
               }}
             >
               {bullet}
@@ -196,18 +209,21 @@ export const CollegeCd = ({ title, image, bullets, link }) => {
         ))}
       </Box>
 
+      {/* Button */}
       <Button
         fullWidth
         variant="contained"
         href={link}
         target="_blank"
+        rel="noopener"
         sx={{
-          mt: 2,
-          backgroundColor: "#7c3aed",
+          mt: 2.5,
+          py: 1.2,
+          borderRadius: 2.5,
+          fontWeight: 700,
+          fontSize: "0.95rem",
           textTransform: "none",
-          fontWeight: 600,
-          borderRadius: 2,
-          "&:hover": { backgroundColor: "#6d28d9" },
+         
         }}
       >
         View Details
